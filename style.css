@@ -163,10 +163,57 @@ body {
     font-size: 0.95rem;
     color: var(--text-main);
 }
-
-
-
-
+.reader-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: (--bg-parchemnt);
+    padding: 0.8rem 1.25rem;
+    border-radius: 12px;
+    border: 1px solid (--border-subtle);
+}
+.shelf {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 12px;
+    padding: 2rem 1.5rem 0 1.5rem;
+    min-height: 220px;
+    border-bottom: 14px solid #6b4d36;
+    border-radius: 4px;
+    background-color: var(--bg-parchemnt);
+}
+.the-base {
+    width: 100%;
+    text-align: center;
+    color: #8f8f8f;
+    font-style: italic;
+    padding-bottom: 1rem;
+}
+.saved-books-spine {
+    display: flex;
+    align-items: center;
+    width: 48px;
+    height: 155px;
+    background-color: var(--accent-sage);
+    color: #ffffff;
+    border-radius: 5px 5px 0 0 ;
+    padding: 10px 4px;
+    writing-mode: verticle-rl;
+    transform: rotate(180deg);
+    font-family: 'Playfair Display' , serif;
+    font-size: 0.85rem;
+    box-shadow: -mpx 0 8px rgba(0, 0,0.12);
+    cursor: pointer;
+    transition: transform 0.2s ease,background-color 0.2s ease;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}   
+.saved-books-spine :hover {
+    transform: rotate (180deg) translateY(8px);
+    background-color: var(--accent-gold);
+}
 
 
 
