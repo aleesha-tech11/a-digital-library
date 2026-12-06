@@ -224,7 +224,10 @@ body {
 }
 #main-app-wrapper {
     min-height: 100vh;
-    padding: 2rem;
+    padding: 1.5rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     background-color: #7a5c7a;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 360'%3E%3Crect width='600' height='360' fill='%237a5c7a'/%3E%3Ccircle cx='450' cy='90' r='50' fill='%23fce4c8'/%3E%3Ccircle cx='130' cy='80' r='4' fill='%23fff3d1'/%3E%3Ccircle cx='230' cy='120' r='3' fill='%23fff3d1'/%3E%3Ccircle cx='350' cy='70' r='3.5' fill='%23fff3d1'/%3E%3Cpath d='M 0 260 Q 300 160 600 260 L 600 360 L 0 360 Z' fill='%234b6043'/%3E%3C/svg%3E");
     background-size: cover;
@@ -232,47 +235,45 @@ body {
     background-attachment: fixed;
 }
 .app-window {
-    max-width: 1160px;
-    min-height: 82vh;
+    width: 94%;
+    max-width: 1380px;
+    min-height: 88vh;
     margin: 0 auto;
-    background-color: rgba(255, 255, 255, 0.96);
-    border: 1px solid rgba(255, 255, 255, 0.7);
-    border-radius: 18px;
+    background-color: rgba(249, 246, 240, 0.97);
+    border: 1px solid var(--border-subtle);
+    border-radius: 20px;
     box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
     display: flex;
+    flex-direction: column;
     overflow: hidden;
 }
-.app-sidebar {
-    width: 230px;
-    flex-shrink: 0;
-    background-color: var(--bg-parchment);
-    border-right: 1px solid var(--border-subtle);
-    padding: 1.5rem 1rem;
+.app-top-navbar {
     display: flex;
-    flex-direction: column;
+    align-items: center;
     justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.1rem 2.25rem;
+    background-color: var(--card-bg);
+    border-bottom: 1px solid var(--border-subtle);
+    flex-wrap: wrap;
 }
-.sidebar-brand {
+.top-brand {
     font-family: 'Caveat', cursive;
-    font-size: 1.65rem;
+    font-size: 1.85rem;
     font-weight: bold;
     color: var(--accent-sage);
-    padding: 0 0.5rem 1.25rem;
-    border-bottom: 1px solid var(--border-subtle);
 }
-.sidebar-nav {
+.top-nav-tabs {
     display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    margin-top: 1.25rem;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
 }
 .action-butn {
-    width: 100%;
-    text-align: left;
-    padding: 0.7rem 0.95rem;
-    border: 1px solid transparent;
-    border-radius: 8px;
-    background-color: transparent;
+    padding: 0.6rem 1.2rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: 999px;
+    background-color: var(--bg-parchment);
     color: var(--text-main);
     font-family: 'Plus Jakarta Sans', sans-serif;
     font-size: 0.92rem;
@@ -281,24 +282,20 @@ body {
     transition: all 0.2s ease;
 }
 .action-butn:hover {
-    background-color: rgba(95, 116, 97, 0.1);
+    border-color: var(--accent-sage);
+    background-color: rgba(95, 116, 97, 0.12);
 }
-
 .action-butn.active {
     background-color: var(--accent-sage);
+    border-color: var(--accent-sage);
     color: #ffffff;
     font-weight: 600;
 }
-.sidebar-footer {
-    padding-top: 1rem;
-    border-top: 1px solid var(--border-subtle);
-}
 .logout-btn {
-    width: 100%;
-    padding: 0.65rem 0.9rem;
+    padding: 0.6rem 1.1rem;
     border: 1px solid var(--border-subtle);
     border-radius: 8px;
-    background-color: var(--card-bg);
+    background-color: var(--bg-parchment);
     color: var(--text-main);
     font-family: 'Plus Jakarta Sans', sans-serif;
     font-size: 0.85rem;
@@ -312,49 +309,48 @@ body {
 }
 .app-main-panel {
     flex: 1;
-    padding: 2rem 2.25rem;
-    background-color: var(--card-bg);
+    padding: 2.25rem 3rem;
+    background-color: var(--bg-parchment);
 }
 .the-like-top-bar {
-    margin-bottom: 1.75rem;
+    margin-bottom: 2rem;
     padding-bottom: 1rem;
     border-bottom: 1px solid var(--border-subtle);
 }
 .the-like-top-bar h1 {
     font-family: 'Playfair Display', serif;
-    font-size: 1.85rem;
+    font-size: 2rem;
     color: var(--text-main);
 }
 .the-like-top-bar p {
-    font-size: 0.92rem;
+    font-size: 0.95rem;
     color: #666;
 }
 .the-uploading-area {
     border: 2px dashed var(--border-subtle);
-    border-radius: 14px;
-    padding: 3rem 1.5rem;
+    border-radius: 16px;
+    padding: 4.5rem 2rem;
     text-align: center;
-    background-color: var(--bg-parchment);
+    background-color: var(--card-bg);
     cursor: pointer;
     transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 .the-uploading-area:hover {
     border-color: var(--accent-sage);
-    background-color: #f3efe6;
+    background-color: #fcfaf5;
 }
 .reader-bar {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 1rem;
-    background-color: var(--bg-parchment);
-    padding: 0.8rem 1.25rem;
+    background-color: var(--card-bg);
+    padding: 0.85rem 1.35rem;
     border-radius: 12px;
     border: 1px solid var(--border-subtle);
 }
+.reader-bar .action-butn,
 .reader-bar .logout-btn {
-    width: auto;
-    display: inline-block;
     margin-left: 0.5rem;
 }
 .shelf {
@@ -362,11 +358,11 @@ body {
     flex-wrap: wrap;
     align-items: flex-end;
     gap: 12px;
-    padding: 2rem 1.5rem 0 1.5rem;
-    min-height: 220px;
-    border-bottom: 14px solid #6b4d36;
-    border-radius: 4px;
-    background-color: var(--bg-parchment);
+    padding: 2.5rem 2rem 0 2rem;
+    min-height: 280px;
+    border-bottom: 16px solid #6b4d36;
+    border-radius: 6px;
+    background-color: var(--card-bg);
 }
 .the-base {
     width: 100%;
@@ -401,33 +397,26 @@ body {
     background-color: var(--accent-gold);
 }
 .reviews-placeholder {
-    background-color: var(--bg-parchment);
+    background-color: var(--card-bg);
     border: 1px solid var(--border-subtle);
-    border-radius: 12px;
-    padding: 2rem;
+    border-radius: 14px;
+    padding: 3rem 2rem;
     text-align: center;
 }
 @media (max-width: 768px) {
     #main-app-wrapper {
         padding: 1rem;
     }
+
     .app-window {
-        flex-direction: column;
-    }
-    .app-sidebar {
         width: 100%;
-        border-right: none;
-        border-bottom: 1px solid var(--border-subtle);
     }
-    .sidebar-nav {
-        flex-direction: row;
-        flex-wrap: wrap;
+
+    .app-top-navbar {
+        padding: 1rem 1.25rem;
+        justify-content: center;
     }
-    .action-butn {
-        width: auto;
-        flex: 1;
-        text-align: center;
-    }
+
     .app-main-panel {
         padding: 1.5rem;
     }
