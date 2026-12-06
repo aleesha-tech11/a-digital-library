@@ -4,7 +4,7 @@ function registerReader() {
     if (!nameInput) {
         alert("Psst! Tell us what to call you first 🍄");
         return;
-}
+    }
     document.getElementById('greeting-text').innerText = `Good evening, ${nameInput}!`;
     document.getElementById('logging-in-stuff').style.display = 'none';
     document.getElementById('main-app-wrapper').style.display = 'block';
@@ -30,7 +30,7 @@ function handlePDFUpload(event) {
         document.getElementById('upload-box').style.display = 'none';
         document.getElementById('reader-workspace').style.display = 'block';
         document.getElementById('current-book-title').innerText = `📖 Reading: ${currentBookName}`;
-        document.getElementById('pdf-viewer').src = fileURL;
+        document.getElementById('pdf-viewer').src = `${fileURL}#toolbar=0&navpanes=0`;
     } else {
         alert("Please upload a valid PDF file! 📄");
     }
